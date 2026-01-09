@@ -28,11 +28,41 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
     console.log("Syncing with Google Calendar for km@cooweb.co and client...");
   };
 
+
+  const createGoogleCalendarUrl = () => {
+    const { date, time, service, name, email } = formData;
+
+    // Create start and end dates
+    // Note: time is in HH:MM format
+    const startDateTime = new Date(`${date}T${time}:00`);
+    const endDateTime = new Date(startDateTime.getTime() + 60 * 60 * 1000); // 1 hour duration
+
+    const formatDate = (date: Date) => {
+      return date.toISOString().replace(/-|:|\.\d\d\d/g, "");
+    };
+
+    const details = `Cita para ${service}\nCliente: ${name}\nContacto: ${email}\nAgendado vía Óptica S&V Web`;
+
+    const url = new URL('https://calendar.google.com/calendar/render');
+    url.searchParams.append('action', 'TEMPLATE');
+    url.searchParams.append('text', `Cita Óptica S&V - ${service}`);
+    url.searchParams.append('dates', `${formatDate(startDateTime)}/${formatDate(endDateTime)}`);
+    url.searchParams.append('details', details);
+    url.searchParams.append('location', 'Calle 145 # 92-30, Suba, Bogotá, Colombia');
+    url.searchParams.append('add', email); // Pre-fill guest email
+
+    return url.toString();
+  };
+
   const handleFinalize = () => {
     const message = `¡Confirmado! He agendado mi cita para el día ${formData.date} a las ${formData.time} para ${formData.service}. Soy ${formData.name}.`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER.replace('+', '')}?text=${encodeURIComponent(message)}`, '_blank');
     onClose();
     setStep(1);
+  };
+
+  const handleCalendarOpen = () => {
+    window.open(createGoogleCalendarUrl(), '_blank');
   };
 
   return (
@@ -54,55 +84,55 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
               <div className="grid grid-cols-2 gap-4">
                 <div className="col-span-2">
                   <label className="block text-sm font-bold mb-1">Nombre Completo</label>
-                  <input 
-                    required 
-                    type="text" 
+                  <input
+                    required
+                    type="text"
                     className="w-full border-2 border-gray-100 rounded-xl p-3 focus:border-red-600 outline-none transition-colors"
                     placeholder="Andrés Pérez"
                     value={formData.name}
-                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-bold mb-1">Correo Electrónico</label>
-                  <input 
-                    required 
-                    type="email" 
+                  <input
+                    required
+                    type="email"
                     className="w-full border-2 border-gray-100 rounded-xl p-3 focus:border-red-600 outline-none transition-colors"
                     placeholder="andres@email.com"
                     value={formData.email}
-                    onChange={(e) => setFormData({...formData, email: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-bold mb-1">Celular / WhatsApp</label>
-                  <input 
-                    required 
-                    type="tel" 
+                  <input
+                    required
+                    type="tel"
                     className="w-full border-2 border-gray-100 rounded-xl p-3 focus:border-red-600 outline-none transition-colors"
                     placeholder="321 000 0000"
                     value={formData.phone}
-                    onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-bold mb-1">Fecha</label>
-                  <input 
-                    required 
-                    type="date" 
+                  <input
+                    required
+                    type="date"
                     min={new Date().toISOString().split('T')[0]}
                     className="w-full border-2 border-gray-100 rounded-xl p-3 focus:border-red-600 outline-none transition-colors"
                     value={formData.date}
-                    onChange={(e) => setFormData({...formData, date: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, date: e.target.value })}
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-bold mb-1">Hora</label>
-                  <select 
+                  <select
                     required
                     className="w-full border-2 border-gray-100 rounded-xl p-3 focus:border-red-600 outline-none transition-colors bg-white"
                     value={formData.time}
-                    onChange={(e) => setFormData({...formData, time: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, time: e.target.value })}
                   >
                     <option value="">Selecciona...</option>
                     <option value="09:00">09:00 AM</option>
@@ -114,7 +144,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
                   </select>
                 </div>
               </div>
-              <button 
+              <button
                 type="submit"
                 className="w-full bg-black text-white py-4 rounded-xl font-bold hover:bg-gray-800 transition-colors flex items-center justify-center gap-2"
               >
@@ -129,15 +159,25 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
               </div>
               <h4 className="text-2xl font-bold mb-2">¡Cita Agendada!</h4>
               <p className="text-gray-600 mb-8">
-                Te esperamos el <span className="font-bold">{formData.date}</span> a las <span className="font-bold">{formData.time}</span>. 
+                Te esperamos el <span className="font-bold">{formData.date}</span> a las <span className="font-bold">{formData.time}</span>.
                 Hemos enviado la confirmación a tu correo.
               </p>
-              <button 
-                onClick={handleFinalize}
-                className="w-full bg-red-600 text-white py-4 rounded-xl font-bold hover:bg-red-700 transition-colors flex items-center justify-center gap-2"
-              >
-                Confirmar por WhatsApp <IconMap.phone className="w-5 h-5" />
-              </button>
+
+              <div className="space-y-3">
+                <button
+                  onClick={handleCalendarOpen}
+                  className="w-full bg-blue-600 text-white py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors flex items-center justify-center gap-2"
+                >
+                  Ver en Google Calendar <IconMap.calendar className="w-5 h-5" />
+                </button>
+
+                <button
+                  onClick={handleFinalize}
+                  className="w-full bg-green-500 text-white py-4 rounded-xl font-bold hover:bg-green-600 transition-colors flex items-center justify-center gap-2"
+                >
+                  Confirmar por WhatsApp <IconMap.phone className="w-5 h-5" />
+                </button>
+              </div>
             </div>
           )}
         </div>
