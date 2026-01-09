@@ -1,0 +1,58 @@
+
+import React, { useState, useEffect } from 'react';
+import { WHATSAPP_NUMBER } from '../constants';
+import { IconMap } from './Icons';
+
+const Header: React.FC = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled ? 'bg-white/95 backdrop-blur-md shadow-sm py-3' : 'bg-transparent py-5'}`}>
+      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+        {/* Refined Logo */}
+        <div className="flex items-center gap-3 group cursor-pointer">
+          <div className="relative">
+            <div className="w-10 h-10 bg-red-600 rounded-lg flex items-center justify-center text-white transform group-hover:rotate-12 transition-transform shadow-lg shadow-red-600/20">
+              <IconMap.eye className="w-6 h-6" />
+            </div>
+            <div className="absolute -top-1 -right-1 w-3 h-3 bg-black rounded-full border-2 border-white"></div>
+          </div>
+          <div className="flex flex-col leading-none">
+            <span className={`text-xl font-black tracking-tighter ${isScrolled ? 'text-black' : 'text-white'}`}>ÓPTICA S&V</span>
+            <span className={`text-[8px] font-bold tracking-[0.3em] uppercase ${isScrolled ? 'text-red-600' : 'text-red-400'}`}>Salud & Estilo</span>
+          </div>
+        </div>
+        
+        <div className="hidden md:flex items-center gap-8 text-sm font-bold uppercase tracking-wider">
+          {['Inicio', 'Servicios', 'Probador IA', 'Testimonios', 'Ubicación'].map((item) => (
+            <a 
+              key={item}
+              href={`#${item.toLowerCase().replace(' ', '')}`}
+              className={`hover:text-red-600 transition-colors ${isScrolled ? 'text-gray-800' : 'text-white/90'}`}
+            >
+              {item}
+            </a>
+          ))}
+          <a 
+            href={`https://wa.me/${WHATSAPP_NUMBER.replace('+', '')}`}
+            className="bg-red-600 text-white px-6 py-2.5 rounded-full hover:bg-black transition-all shadow-md shadow-red-600/10 active:scale-95"
+          >
+            WhatsApp
+          </a>
+        </div>
+
+        <button className={`${isScrolled ? 'text-black' : 'text-white'} md:hidden`}>
+          <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16m-7 6h7" /></svg>
+        </button>
+      </div>
+    </nav>
+  );
+};
+
+export default Header;

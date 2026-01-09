@@ -1,0 +1,7 @@
+{
+  "name": "Óptica S&V - Salud Visual y Estilo",
+  "description": "Landing page de alta conversión para Óptica S&V en Suba, Bogotá. Incluye prueba virtual de monturas con IA y agendamiento automático con Google Calendar.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
