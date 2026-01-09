@@ -42,6 +42,8 @@ export interface GlassesPosition {
   left: string;
   width: string;
   transform: string;
+  aspectRatio: number; // width / height
+  debug?: string;
 }
 
 export interface Service {

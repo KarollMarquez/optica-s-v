@@ -135,24 +135,42 @@ export async function detectFaceLandmarks(imageUrl: string): Promise<FaceLandmar
 export function calculateGlassesPosition(landmarks: FaceLandmarks): GlassesPosition {
     const { leftEye, rightEye, imageWidth, imageHeight } = landmarks;
 
-    // Calculate distance between eyes in pixels
-    const eyeDistance = Math.sqrt(
-        Math.pow(rightEye.x - leftEye.x, 2) +
-        Math.pow(rightEye.y - leftEye.y, 2)
-    );
+    // Determine which eye is visually on the left side of the image (min X)
+    // This ensures we always calculate slope from Left -> Right, avoiding 180deg flips (upside down glasses)
+    // for mirrored images or swapped landmarks.
+    const firstEye = leftEye.x < rightEye.x ? leftEye : rightEye;
+    const secondEye = leftEye.x < rightEye.x ? rightEye : leftEye;
 
-    // Glasses should be approximately 3.0x the inter-pupillary distance to cover the face
+    // Calculate distance between eyes in pixels
+    const dx = secondEye.x - firstEye.x;
+    const dy = secondEye.y - firstEye.y;
+    const eyeDistance = Math.sqrt(dx * dx + dy * dy);
+
+    // Calculate rotation angle in degrees
+    // We strictly go from Left(screen) to Right(screen), so dx is positive.
+    // CSS rotate() is clockwise.
+    // If dy is positive (Right side lower), atan2 is positive, rotate is CW. Correct.
+    // If dy is negative (Right side higher), atan2 is negative, rotate is CCW. Correct.
+    const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+
+    // Glasses width adjustment
+    // User set to 3.0 manually
     const glassesWidth = eyeDistance * 3.0;
 
     // Center point between eyes
     const centerX = (leftEye.x + rightEye.x) / 2;
     const centerY = (leftEye.y + rightEye.y) / 2;
 
+    // Vertical offset - glasses usually sit slightly lower on the nose bridge
+    const verticalOffset = eyeDistance * 0.2;
+
     // Convert to percentage for responsive positioning
     return {
-        top: `${(centerY / imageHeight) * 100}%`,
+        top: `${((centerY + verticalOffset) / imageHeight) * 100}%`,
         left: `${(centerX / imageWidth) * 100}%`,
         width: `${(glassesWidth / imageWidth) * 100}%`,
-        transform: 'translate(-50%, -50%)'
+        transform: `translate(-50%, -50%) rotate(${angle}deg)`,
+        aspectRatio: imageWidth / imageHeight,
+        debug: `Ang:${angle.toFixed(2)} deg, dx:${dx.toFixed(0)}, dy:${dy.toFixed(0)}`
     };
 }

@@ -55,7 +55,8 @@ const VirtualTryOn: React.FC = () => {
               top: '41%',
               left: '50%',
               width: '70%',
-              transform: 'translate(-50%, -50%)'
+              transform: 'translate(-50%, -50%)',
+              aspectRatio: 0.75
             });
             if (idPhoto !== originalImage) {
               setStatusMessage({ type: 'warning', text: 'Ojos no detectados - Posición estandar' });
@@ -71,7 +72,8 @@ const VirtualTryOn: React.FC = () => {
             top: '41%',
             left: '50%',
             width: '70%',
-            transform: 'translate(-50%, -50%)'
+            transform: 'translate(-50%, -50%)',
+            aspectRatio: 0.75
           });
         } finally {
           setIsProcessing(false);
@@ -161,36 +163,45 @@ const VirtualTryOn: React.FC = () => {
                   </div>
                 )}
 
-                {/* Face Background */}
-                <div className="absolute inset-0 flex items-center justify-center bg-white overflow-hidden">
-                  <img
-                    src={userPhoto}
-                    alt="User Face"
-                    className="w-full h-full object-cover grayscale-[0.01] brightness-[1.02]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/50"></div>
-                </div>
-
-                {/* Frame Overlay - Dynamically positioned based on detected eyes */}
-                {currentFrame && glassesPosition && (
-                  <div
-                    className="absolute z-20 transition-all duration-500 transform animate-fade-in-scale pointer-events-none mix-blend-multiply"
-                    style={{
-                      top: glassesPosition.top,
-                      left: glassesPosition.left,
-                      width: glassesPosition.width,
-                      transform: glassesPosition.transform
-                    }}
-                  >
-                    <img
-                      key={currentFrame.id}
-                      src={currentFrame.imageUrl}
-                      alt={currentFrame.name}
-                      className="w-full h-auto"
-                      style={{ background: 'transparent' }}
-                    />
+                {/* DEBUG INFO */}
+                {glassesPosition?.debug && (
+                  <div className="absolute top-16 right-4 z-50 px-2 py-1 bg-black/50 text-white text-[10px] rounded backdrop-blur-sm pointer-events-none">
+                    {glassesPosition.debug}
                   </div>
                 )}
+
+                {/* Face Background & Glasses Container */}
+                <div className="absolute inset-0 flex items-center justify-center p-4">
+                  <div className="relative max-h-full max-w-full shadow-2xl rounded-2xl overflow-hidden flex">
+                    <img
+                      src={userPhoto}
+                      alt="User Face"
+                      className="block w-auto h-auto max-h-[600px] max-w-full object-contain"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/50 pointer-events-none"></div>
+
+                    {/* Frame Overlay */}
+                    {currentFrame && glassesPosition && (
+                      <div
+                        className="absolute z-20 transition-all duration-500 transform animate-fade-in-scale pointer-events-none"
+                        style={{
+                          top: glassesPosition.top,
+                          left: glassesPosition.left,
+                          width: glassesPosition.width,
+                          transform: glassesPosition.transform
+                        }}
+                      >
+                        <img
+                          key={currentFrame.id}
+                          src={currentFrame.imageUrl}
+                          alt={currentFrame.name}
+                          className="w-full h-auto"
+                          style={{ background: 'transparent' }}
+                        />
+                      </div>
+                    )}
+                  </div>
+                </div>
 
                 {/* Frame Info Card */}
                 <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[90%] md:w-[85%] z-40">
