@@ -1,9 +1,11 @@
 
 import { Frame, Service, Testimonial } from './types';
 
-export const WHATSAPP_NUMBER = "+573219951650";
-export const OWNER_EMAIL = "km@cooweb.co";
-export const OPTICA_ADDRESS = "Calle 145 # 92-30, Suba, Bogotá, Colombia";
+export const WHATSAPP_NUMBER = "+573205511096";
+export const OWNER_EMAIL = "vistamaroptica2014@hotmail.com";
+export const OPTICA_ADDRESS = "Éxito Murillo, Barranquilla, Colombia";
+export const INSTAGRAM_URL = "https://www.instagram.com/vistamar_optica/";
+export const FACEBOOK_URL = "https://www.facebook.com/VISTAMAROPTICA1/";
 
 export const INITIAL_FRAMES: Frame[] = [
   {
@@ -81,7 +83,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 't1',
     name: 'Andrés Felipe',
-    neighborhood: 'Suba La Colina',
+    neighborhood: 'El Prado, Barranquilla',
     rating: 5,
     text: 'Increíble la rapidez del examen y las gafas Blue Block me quitaron el dolor de cabeza. Muy profesionales.',
     avatar: 'https://picsum.photos/seed/andres/100/100'
@@ -89,7 +91,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 't2',
     name: 'Valentina Rios',
-    neighborhood: 'Pinar de Suba',
+    neighborhood: 'Boston, Barranquilla',
     rating: 5,
     text: 'Amé la asesoría de imagen. No sabía qué marco me quedaba bien y me ayudaron a elegir uno que me encanta.',
     avatar: 'https://picsum.photos/seed/valentina/100/100'
@@ -97,7 +99,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 't3',
     name: 'Clara de Guzman',
-    neighborhood: 'Centro Suba',
+    neighborhood: 'Murillo, Barranquilla',
     rating: 5,
     text: 'Tenía miedo de los progresivos pero aquí me explicaron todo con mucha paciencia. Veo perfecto.',
     avatar: 'https://picsum.photos/seed/clara/100/100'

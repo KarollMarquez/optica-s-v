@@ -22,24 +22,24 @@ const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
         <div className="max-w-2xl space-y-6">
-          <div className="inline-flex items-center gap-2 bg-red-600/10 text-red-500 px-4 py-1.5 rounded-full border border-red-600/30 backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 bg-blue-600/10 text-blue-500 px-4 py-1.5 rounded-full border border-blue-600/30 backdrop-blur-md">
             <IconMap.check className="w-4 h-4" />
             <span className="text-xs font-black uppercase tracking-widest">Excelencia Clínica & Estilo Personal</span>
           </div>
           
           <h1 className="text-5xl md:text-7xl font-black text-white leading-[1.1] tracking-tight">
             Tu Estilo Define <br />
-            <span className="text-red-600">Tu Mirada.</span>
+            <span className="text-blue-600">Tu Mirada.</span>
           </h1>
           
           <p className="text-lg md:text-xl text-gray-300 font-medium leading-relaxed opacity-90">
-            En Óptica S&V transformamos la salud visual en una experiencia de diseño. 20 años acompañando el estilo de vida de Suba con precisión y elegancia.
+            En Vistamar Óptica transformamos la salud visual en una experiencia de diseño. Te acompañamos con precisión, estilo y elegancia en Barranquilla.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 pt-4">
             <button 
               onClick={onOpenBooking}
-              className="bg-red-600 text-white px-8 py-4 rounded-xl text-base font-black hover:bg-white hover:text-black transition-all shadow-xl shadow-red-600/20 active:scale-95"
+              className="bg-blue-600 text-white px-8 py-4 rounded-xl text-base font-black hover:bg-white hover:text-black transition-all shadow-xl shadow-blue-600/20 active:scale-95"
             >
               Agendar Cita en Línea
             </button>
@@ -58,11 +58,11 @@ const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
                   <img src={`https://i.pravatar.cc/150?u=${i + 40}`} className="w-full h-full object-cover" />
                 </div>
               ))}
-              <div className="w-12 h-12 rounded-full bg-red-600 border-2 border-zinc-900 flex items-center justify-center text-[10px] font-black text-white">+10k</div>
+              <div className="w-12 h-12 rounded-full bg-blue-600 border-2 border-zinc-900 flex items-center justify-center text-[10px] font-black text-white">+10k</div>
             </div>
             <div className="flex flex-col">
               <span className="text-white font-black text-sm uppercase tracking-tighter">Confianza Local</span>
-              <span className="text-gray-400 text-xs font-bold uppercase tracking-widest">En Suba, Bogotá</span>
+              <span className="text-gray-400 text-xs font-bold uppercase tracking-widest">Éxito Murillo, Barranquilla</span>
             </div>
           </div>
         </div>

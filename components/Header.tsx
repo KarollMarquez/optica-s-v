@@ -18,30 +18,48 @@ const Header: React.FC = () => {
         {/* Refined Logo */}
         <div className="flex items-center gap-3 group cursor-pointer">
           <div className="relative">
-            <div className="w-10 h-10 bg-red-600 rounded-lg flex items-center justify-center text-white transform group-hover:rotate-12 transition-transform shadow-lg shadow-red-600/20">
+            <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white transform group-hover:rotate-12 transition-transform shadow-lg shadow-blue-600/20">
               <IconMap.eye className="w-6 h-6" />
             </div>
             <div className="absolute -top-1 -right-1 w-3 h-3 bg-black rounded-full border-2 border-white"></div>
           </div>
           <div className="flex flex-col leading-none">
-            <span className={`text-xl font-black tracking-tighter ${isScrolled ? 'text-black' : 'text-white'}`}>ÓPTICA S&V</span>
-            <span className={`text-[8px] font-bold tracking-[0.3em] uppercase ${isScrolled ? 'text-red-600' : 'text-red-400'}`}>Salud & Estilo</span>
+            <span className={`text-xl font-black tracking-tighter ${isScrolled ? 'text-black' : 'text-white'}`}>VISTAMAR ÓPTICA</span>
+            <span className={`text-[8px] font-bold tracking-[0.3em] uppercase ${isScrolled ? 'text-blue-600' : 'text-blue-400'}`}>Estilo & Salud Visual</span>
           </div>
         </div>
         
-        <div className="hidden md:flex items-center gap-8 text-sm font-bold uppercase tracking-wider">
+        <div className="hidden md:flex items-center gap-6 text-sm font-bold uppercase tracking-wider">
           {['Inicio', 'Servicios', 'Probador IA', 'Testimonios', 'Ubicación'].map((item) => (
             <a 
               key={item}
               href={`#${item.toLowerCase().replace(' ', '')}`}
-              className={`hover:text-red-600 transition-colors ${isScrolled ? 'text-gray-800' : 'text-white/90'}`}
+              className={`hover:text-blue-600 transition-colors ${isScrolled ? 'text-gray-800' : 'text-white/90'}`}
             >
               {item}
             </a>
           ))}
+          <a
+            href="https://www.instagram.com/vistamar_optica/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`hover:text-blue-600 transition-colors flex items-center justify-center p-2 rounded-full ${isScrolled ? 'text-gray-800' : 'text-white/90'}`}
+            title="Instagram"
+          >
+            <IconMap.instagram className="w-5 h-5" />
+          </a>
+          <a
+            href="https://www.facebook.com/VISTAMAROPTICA1/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`hover:text-blue-600 transition-colors flex items-center justify-center p-2 rounded-full ${isScrolled ? 'text-gray-800' : 'text-white/90'}`}
+            title="Facebook"
+          >
+            <IconMap.facebook className="w-5 h-5" />
+          </a>
           <a 
             href={`https://wa.me/${WHATSAPP_NUMBER.replace('+', '')}`}
-            className="bg-red-600 text-white px-6 py-2.5 rounded-full hover:bg-black transition-all shadow-md shadow-red-600/10 active:scale-95"
+            className="bg-blue-600 text-white px-6 py-2.5 rounded-full hover:bg-black transition-all shadow-md shadow-blue-600/10 active:scale-95"
           >
             WhatsApp
           </a>

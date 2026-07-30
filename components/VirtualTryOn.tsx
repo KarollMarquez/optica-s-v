@@ -92,7 +92,7 @@ const VirtualTryOn: React.FC = () => {
 
   const handleWhatsAppShare = () => {
     if (!currentFrame) return;
-    const message = `¡Hola Óptica S&V! Me encantó el ${currentFrame.name} en el probador virtual de la web. ¿Puedo agendar una cita para ver modelos similares?`;
+    const message = `¡Hola Vistamar Óptica! Me encantó el ${currentFrame.name} en el probador virtual de la web. ¿Puedo agendar una cita para ver modelos similares?`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER.replace('+', '')}?text=${encodeURIComponent(message)}`, '_blank');
   };
 
@@ -101,7 +101,7 @@ const VirtualTryOn: React.FC = () => {
       <div className="max-w-4xl mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-5xl font-black text-black mb-6">
-            Probador Virtual <span className="text-red-600">IA</span>
+            Probador Virtual <span className="text-blue-600">IA</span>
           </h2>
           <p className="text-xl text-gray-500 max-w-xl mx-auto leading-relaxed">
             Sube tu selfie y nuestro sistema ajustará automáticamente las gafas a tu rostro.
@@ -113,7 +113,7 @@ const VirtualTryOn: React.FC = () => {
           <div className="relative bg-white rounded-[3.5rem] shadow-[0_40px_120px_rgba(0,0,0,0.12)] overflow-hidden border border-gray-100 h-[650px] group transition-all duration-700">
             {!userPhoto ? (
               <div className="absolute inset-0 flex flex-col items-center justify-center p-12 text-center bg-gray-50/30">
-                <div className="w-28 h-28 bg-red-600 rounded-full flex items-center justify-center mb-10 shadow-2xl shadow-red-100">
+                <div className="w-28 h-28 bg-blue-600 rounded-full flex items-center justify-center mb-10 shadow-2xl shadow-blue-100">
                   <IconMap.upload className="w-12 h-12 text-white" />
                 </div>
                 <h3 className="text-4xl font-black mb-6">Sube tu Selfie</h3>
@@ -122,7 +122,7 @@ const VirtualTryOn: React.FC = () => {
                 </p>
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className="bg-black text-white px-12 py-5 rounded-full font-black text-xl hover:bg-red-600 transition-all transform hover:scale-105 active:scale-95 shadow-2xl shadow-black/20"
+                  className="bg-black text-white px-12 py-5 rounded-full font-black text-xl hover:bg-blue-600 transition-all transform hover:scale-105 active:scale-95 shadow-2xl shadow-black/20"
                 >
                   SUBIR MI FOTO
                 </button>
@@ -132,7 +132,7 @@ const VirtualTryOn: React.FC = () => {
               <div className="relative h-full w-full bg-white">
                 {isProcessing && (
                   <div className="absolute inset-0 z-50 bg-white/80 backdrop-blur-sm flex flex-col items-center justify-center">
-                    <div className="w-16 h-16 border-4 border-red-600 border-t-transparent rounded-full animate-spin mb-4"></div>
+                    <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-4"></div>
                     <p className="text-black font-bold">{processingStep || 'Procesando imagen...'}</p>
                   </div>
                 )}
@@ -141,13 +141,13 @@ const VirtualTryOn: React.FC = () => {
                 <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-30 px-6 flex justify-between pointer-events-none">
                   <button
                     onClick={prevFrame}
-                    className="p-5 bg-white/95 text-black rounded-full shadow-2xl hover:bg-red-600 hover:text-white transition-all transform hover:scale-110 pointer-events-auto active:scale-90"
+                    className="p-5 bg-white/95 text-black rounded-full shadow-2xl hover:bg-blue-600 hover:text-white transition-all transform hover:scale-110 pointer-events-auto active:scale-90"
                   >
                     <IconMap.arrow className="w-8 h-8 rotate-180" />
                   </button>
                   <button
                     onClick={nextFrame}
-                    className="p-5 bg-white/95 text-black rounded-full shadow-2xl hover:bg-red-600 hover:text-white transition-all transform hover:scale-110 pointer-events-auto active:scale-90"
+                    className="p-5 bg-white/95 text-black rounded-full shadow-2xl hover:bg-blue-600 hover:text-white transition-all transform hover:scale-110 pointer-events-auto active:scale-90"
                   >
                     <IconMap.arrow className="w-8 h-8" />
                   </button>
@@ -207,7 +207,7 @@ const VirtualTryOn: React.FC = () => {
                 <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[90%] md:w-[85%] z-40">
                   <div className="bg-black/85 backdrop-blur-2xl p-6 md:p-8 rounded-[2.5rem] text-white shadow-2xl border border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
                     <div className="text-center md:text-left">
-                      <div className="inline-flex items-center gap-2 bg-red-600 px-4 py-1.5 rounded-full mb-3">
+                      <div className="inline-flex items-center gap-2 bg-blue-600 px-4 py-1.5 rounded-full mb-3">
                         <span className="text-[10px] font-black uppercase tracking-[0.2em]">Exclusivo IA</span>
                       </div>
                       <h4 className="text-2xl md:text-3xl font-black">{currentFrame?.name}</h4>
@@ -217,7 +217,7 @@ const VirtualTryOn: React.FC = () => {
                     <div className="flex flex-col items-center md:items-end gap-4">
                       <div className="text-center md:text-right">
                         <p className="text-gray-500 text-[10px] uppercase font-bold tracking-widest mb-1">Precio Referencia</p>
-                        <p className="text-3xl font-black text-red-500 leading-none">{currentFrame?.price}</p>
+                        <p className="text-3xl font-black text-blue-500 leading-none">{currentFrame?.price}</p>
                       </div>
                       <div className="flex gap-2">
                         <button
@@ -233,7 +233,7 @@ const VirtualTryOn: React.FC = () => {
                         </button>
                         <button
                           onClick={handleWhatsAppShare}
-                          className="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-full text-sm font-black transition-all transform hover:scale-105 active:scale-95 flex items-center gap-2"
+                          className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full text-sm font-black transition-all transform hover:scale-105 active:scale-95 flex items-center gap-2"
                         >
                           ME ENCANTA <IconMap.phone className="w-4 h-4" />
                         </button>
@@ -247,7 +247,7 @@ const VirtualTryOn: React.FC = () => {
                   {frames.map((_, idx) => (
                     <div
                       key={idx}
-                      className={`h-1.5 rounded-full transition-all duration-500 ${idx === currentFrameIndex ? 'w-8 bg-red-600' : 'w-2 bg-white/20'}`}
+                      className={`h-1.5 rounded-full transition-all duration-500 ${idx === currentFrameIndex ? 'w-8 bg-blue-600' : 'w-2 bg-white/20'}`}
                     />
                   ))}
                 </div>
