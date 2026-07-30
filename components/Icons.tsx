@@ -2,6 +2,8 @@
 import React from 'react';
 import { Eye, Zap, Circle, Layers, Palette, Sparkles, Phone, MapPin, Calendar, Clock, CheckCircle, ArrowRight, Upload, Sparkle, Trash2 } from 'lucide-react';
 
+import { Instagram, Facebook } from 'lucide-react';
+
 export const IconMap: Record<string, React.FC<any>> = {
   eye: Eye,
   zap: Zap,
@@ -17,5 +19,7 @@ export const IconMap: Record<string, React.FC<any>> = {
   arrow: ArrowRight,
   upload: Upload,
   sparkle: Sparkle,
-  trash: Trash2
+  trash: Trash2,
+  instagram: Instagram,
+  facebook: Facebook
 };

@@ -41,14 +41,14 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
       return date.toISOString().replace(/-|:|\.\d\d\d/g, "");
     };
 
-    const details = `Cita para ${service}\nCliente: ${name}\nContacto: ${email}\nAgendado vía Óptica S&V Web`;
+    const details = `Cita para ${service}\nCliente: ${name}\nContacto: ${email}\nAgendado vía Vistamar Óptica Web`;
 
     const url = new URL('https://calendar.google.com/calendar/render');
     url.searchParams.append('action', 'TEMPLATE');
-    url.searchParams.append('text', `Cita Óptica S&V - ${service}`);
+    url.searchParams.append('text', `Cita Vistamar Óptica - ${service}`);
     url.searchParams.append('dates', `${formatDate(startDateTime)}/${formatDate(endDateTime)}`);
     url.searchParams.append('details', details);
-    url.searchParams.append('location', 'Calle 145 # 92-30, Suba, Bogotá, Colombia');
+    url.searchParams.append('location', 'Éxito Murillo, Barranquilla, Colombia');
     url.searchParams.append('add', email); // Pre-fill guest email
 
     return url.toString();
@@ -68,7 +68,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
       <div className="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden animate-in fade-in zoom-in duration-300">
-        <div className="bg-red-600 p-6 text-white flex justify-between items-center">
+        <div className="bg-blue-600 p-6 text-white flex justify-between items-center">
           <div>
             <h3 className="text-2xl font-bold">Agendar Cita</h3>
             <p className="text-sm opacity-90">Sincronización automática con Google Calendar</p>
@@ -87,7 +87,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
                   <input
                     required
                     type="text"
-                    className="w-full border-2 border-gray-100 rounded-xl p-3 focus:border-red-600 outline-none transition-colors"
+                    className="w-full border-2 border-gray-100 rounded-xl p-3 focus:border-blue-600 outline-none transition-colors"
                     placeholder="Andrés Pérez"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -98,7 +98,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
                   <input
                     required
                     type="email"
-                    className="w-full border-2 border-gray-100 rounded-xl p-3 focus:border-red-600 outline-none transition-colors"
+                    className="w-full border-2 border-gray-100 rounded-xl p-3 focus:border-blue-600 outline-none transition-colors"
                     placeholder="andres@email.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -109,7 +109,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
                   <input
                     required
                     type="tel"
-                    className="w-full border-2 border-gray-100 rounded-xl p-3 focus:border-red-600 outline-none transition-colors"
+                    className="w-full border-2 border-gray-100 rounded-xl p-3 focus:border-blue-600 outline-none transition-colors"
                     placeholder="321 000 0000"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -121,7 +121,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
                     required
                     type="date"
                     min={new Date().toISOString().split('T')[0]}
-                    className="w-full border-2 border-gray-100 rounded-xl p-3 focus:border-red-600 outline-none transition-colors"
+                    className="w-full border-2 border-gray-100 rounded-xl p-3 focus:border-blue-600 outline-none transition-colors"
                     value={formData.date}
                     onChange={(e) => setFormData({ ...formData, date: e.target.value })}
                   />
@@ -130,7 +130,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
                   <label className="block text-sm font-bold mb-1">Hora</label>
                   <select
                     required
-                    className="w-full border-2 border-gray-100 rounded-xl p-3 focus:border-red-600 outline-none transition-colors bg-white"
+                    className="w-full border-2 border-gray-100 rounded-xl p-3 focus:border-blue-600 outline-none transition-colors bg-white"
                     value={formData.time}
                     onChange={(e) => setFormData({ ...formData, time: e.target.value })}
                   >
@@ -141,6 +141,8 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
                     <option value="14:00">02:00 PM</option>
                     <option value="15:00">03:00 PM</option>
                     <option value="16:00">04:00 PM</option>
+                    <option value="17:00">05:00 PM</option>
+                    <option value="18:00">06:00 PM</option>
                   </select>
                 </div>
               </div>
