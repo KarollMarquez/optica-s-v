@@ -97,7 +97,7 @@ const VirtualTryOn: React.FC = () => {
   };
 
   return (
-    <section id="probadoria" className="py-24 bg-white overflow-hidden">
+    <section id="probadoria" className="pt-48 pb-24 bg-white overflow-hidden scroll-mt-28 md:scroll-mt-36">
       <div className="max-w-4xl mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-5xl font-black text-black mb-6">
