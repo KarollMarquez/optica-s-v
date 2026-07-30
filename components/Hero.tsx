@@ -20,7 +20,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent h-1/3 bottom-0"></div>
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full pt-28 pb-12 md:pt-36">
         <div className="max-w-2xl space-y-6">
           <div className="inline-flex items-center gap-2 bg-blue-600/10 text-blue-500 px-4 py-1.5 rounded-full border border-blue-600/30 backdrop-blur-md">
             <IconMap.check className="w-4 h-4" />

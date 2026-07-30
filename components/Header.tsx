@@ -16,12 +16,11 @@ const Header: React.FC = () => {
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled ? 'bg-white/95 backdrop-blur-md shadow-sm py-3' : 'bg-transparent py-5'}`}>
       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
         {/* Refined Logo */}
-        <div className="flex items-center gap-3 group cursor-pointer">
+        <div className="flex items-center gap-3 group cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
           <div className="relative">
-            <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white transform group-hover:rotate-12 transition-transform shadow-lg shadow-blue-600/20">
-              <IconMap.eye className="w-6 h-6" />
+            <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center transform group-hover:scale-105 transition-transform shadow-md border border-gray-200 overflow-hidden">
+              <img src="/images/logo_vistamar.png" alt="Vistamar Óptica" className="w-full h-full object-contain p-1" />
             </div>
-            <div className="absolute -top-1 -right-1 w-3 h-3 bg-black rounded-full border-2 border-white"></div>
           </div>
           <div className="flex flex-col leading-none">
             <span className={`text-xl font-black tracking-tighter ${isScrolled ? 'text-black' : 'text-white'}`}>VISTAMAR ÓPTICA</span>

@@ -3,7 +3,7 @@
 export interface Frame {
   id: string;
   name: string;
-  category: 'Moderno' | 'Estilo' | 'Clásico' | 'Diseño IA';
+  category: 'Moderno' | 'Estilo' | 'Clásico' | 'Diseño IA' | 'Casual' | 'Deportivo' | 'Ejecutivo';
   material: string;
   imageUrl: string;
   price: string;

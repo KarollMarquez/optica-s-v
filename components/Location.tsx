@@ -19,7 +19,14 @@ const Location: React.FC = () => {
               <div>
                 <h4 className="text-xl font-bold mb-1">Dirección</h4>
                 <p className="text-gray-400 text-lg">{OPTICA_ADDRESS}</p>
-                <button className="text-blue-500 font-bold hover:underline mt-1">Ver en Google Maps</button>
+                <a
+                  href="https://maps.google.com/?q=%C3%89xito+Murillo+Barranquilla"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-500 font-bold hover:underline mt-1 inline-block"
+                >
+                  Ver en Google Maps
+                </a>
               </div>
             </div>
 
@@ -30,9 +37,8 @@ const Location: React.FC = () => {
               <div>
                 <h4 className="text-xl font-bold mb-1">Horarios de Atención</h4>
                 <div className="grid grid-cols-2 gap-4 text-gray-400">
-                  <p>Lunes - Viernes:</p> <p>9:00 AM - 6:00 PM</p>
-                  <p>Sábados:</p> <p>10:00 AM - 4:00 PM</p>
-                  <p>Domingos:</p> <p>Cerrado</p>
+                  <p>Lunes - Viernes:</p> <p>9:00 AM - 7:00 PM</p>
+                  <p>Sábados y Domingos:</p> <p>9:00 AM - 4:00 PM</p>
                 </div>
               </div>
             </div>
